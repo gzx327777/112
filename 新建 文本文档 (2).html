@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蠢猪问题</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .button-container {
+            display: flex;
+            gap: 20px; /* 按钮之间的间距 */
+        }
+        .button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .yes-button {
+            background-color: green;
+            color: white;
+        }
+        .no-button {
+            background-color: red;
+            color: white;
+            position: relative; /* 让按钮可以在容器内移动 */
+        }
+	.image {
+            width: 200px; /* 设置图片宽度 */
+            height: 150px; /* 设置图片高度 */
+            margin-bottom: 30px; /* 设置图片与标题之间的间距 */
+        }
+    </style>
+</head>
+<img src="D:\Users\33929\Desktop\微信图片_20251023120229_59_33.jpg" alt="1" class="image">
+
+<body>
+    <h1>蠢猪要不要成为我的狗</h1>
+    <div class="button-container">
+        <button class="button yes-button" onclick="alert('谢谢你的选择！')">Yes</button>
+        <button class="button no-button" id="noButton" onclick="moveButton()">No</button>
+    </div>
+
+    <script>
+        function moveButton() {
+            // 获取“no”按钮
+            var noButton = document.getElementById("noButton");
+
+            // 生成随机位置
+            var maxX = window.innerWidth - noButton.offsetWidth;
+            var maxY = window.innerHeight - noButton.offsetHeight;
+
+            // 设置按钮的新随机位置
+            var randomX = Math.random() * maxX;
+            var randomY = Math.random() * maxY;
+
+            // 将按钮移动到新位置
+            noButton.style.position = 'absolute'; // 设置为绝对定位
+            noButton.style.left = randomX + "px";
+            noButton.style.top = randomY + "px";
+        }
+    </script>
+</body>
+</html>
